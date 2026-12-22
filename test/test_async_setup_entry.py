@@ -1,12 +1,17 @@
 from unittest import IsolatedAsyncioTestCase
-from unittest.mock import patch, AsyncMock, MagicMock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 from aiohttp import ClientSession
-from homeassistant.config_entries import ConfigEntry, ConfigEntries, ConfigEntryState
-from homeassistant.const import CONF_USERNAME, CONF_PASSWORD
+from homeassistant.config_entries import ConfigEntries, ConfigEntry, ConfigEntryState
+from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant
 
-from custom_components.spypoint import async_setup_entry, PLATFORMS, DOMAIN, SpypointCoordinator
+from custom_components.spypoint import (
+    DOMAIN,
+    PLATFORMS,
+    SpypointCoordinator,
+    async_setup_entry,
+)
 
 
 # https://developers.home-assistant.io/docs/config_entries_index/#setting-up-an-entry
@@ -52,14 +57,14 @@ class AsyncSetupEntryTest(IsolatedAsyncioTestCase):
 
     @patch('custom_components.spypoint.SpypointApi')
     @patch('custom_components.spypoint.async_get_clientsession')
-    async def test_returns_true(self, async_get_clientsession_constructor, api_constructor):
+    async def test_returns_none(self, async_get_clientsession_constructor, api_constructor):
         self.spypoint_api_mock(api_constructor)
         self.async_get_client_session_mock(async_get_clientsession_constructor)
         hass = self.hass_mock()
         entry = self.entry_mock()
 
         result = await async_setup_entry(hass=hass, entry=entry)
-        self.assertTrue(result)
+        self.assertIsNone(result)
 
     @staticmethod
     def async_get_client_session_mock(async_get_clientsession_constructor):

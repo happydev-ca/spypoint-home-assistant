@@ -8,7 +8,10 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 from spypointapi import Camera, Coordinates
 
 from custom_components.spypoint import DOMAIN
-from custom_components.spypoint.device_tracker import async_setup_entry, SpypointCameraTracker
+from custom_components.spypoint.device_tracker import (
+    SpypointCameraTracker,
+    async_setup_entry,
+)
 
 
 class TestDeviceTrackerCreation(IsolatedAsyncioTestCase):

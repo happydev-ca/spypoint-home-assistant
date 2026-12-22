@@ -2,8 +2,8 @@ from datetime import datetime
 from unittest import IsolatedAsyncioTestCase
 from unittest.mock import Mock
 
-from homeassistant.components.sensor import SensorStateClass, SensorDeviceClass
-from homeassistant.const import EntityCategory, PERCENTAGE, UnitOfTemperature
+from homeassistant.components.sensor import SensorDeviceClass, SensorStateClass
+from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfTemperature
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
@@ -12,8 +12,18 @@ from spypointapi import Camera
 
 from custom_components.spypoint import DOMAIN
 from custom_components.spypoint.const import MANUFACTURER
-from custom_components.spypoint.sensor import async_setup_entry, SignalSensor, TemperatureSensor, BatterySensor, \
-    MemorySensor, LastUpdateSensor, OnlineSensor, NotificationsSensor, BatteryTypeSensor, OwnerSensor
+from custom_components.spypoint.sensor import (
+    BatterySensor,
+    BatteryTypeSensor,
+    LastUpdateSensor,
+    MemorySensor,
+    NotificationsSensor,
+    OnlineSensor,
+    OwnerSensor,
+    SignalSensor,
+    TemperatureSensor,
+    async_setup_entry,
+)
 
 
 class TestSensorCreation(IsolatedAsyncioTestCase):

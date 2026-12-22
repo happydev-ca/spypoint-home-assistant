@@ -6,13 +6,17 @@ from __future__ import annotations
 from typing import Any
 
 import voluptuous as vol
-from spypointapi import SpypointApi, SpypointApiInvalidCredentialsError, SpypointApiError
 from homeassistant import config_entries
 from homeassistant.const import CONF_PASSWORD, CONF_USERNAME
 from homeassistant.data_entry_flow import FlowResult
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
+from spypointapi import (
+    SpypointApi,
+    SpypointApiError,
+    SpypointApiInvalidCredentialsError,
+)
 
-from .const import DOMAIN, LOGGER
+from .const import DOMAIN
 
 STEP_USER_DATA_SCHEMA = vol.Schema(
     {
@@ -52,9 +56,6 @@ class SpypointConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             errors['base'] = 'invalid_auth'
         except SpypointApiError:
             errors['base'] = 'cannot_connect'
-        except Exception:
-            LOGGER.exception('Unexpected exception')
-            errors['base'] = 'unknown'
 
         return self.async_show_form(step_id='user', data_schema=STEP_USER_DATA_SCHEMA, errors=errors)
 

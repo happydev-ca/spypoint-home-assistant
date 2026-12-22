@@ -1,8 +1,12 @@
 """
 Spypoint camera sensors
 """
-from homeassistant.components.sensor import SensorEntity, SensorDeviceClass, SensorStateClass
-from homeassistant.const import EntityCategory, PERCENTAGE, UnitOfTemperature
+from homeassistant.components.sensor import (
+    SensorDeviceClass,
+    SensorEntity,
+    SensorStateClass,
+)
+from homeassistant.const import PERCENTAGE, EntityCategory, UnitOfTemperature
 from spypointapi import Camera
 
 from . import SpypointCoordinator
@@ -107,10 +111,10 @@ class LastUpdateSensor(SpypointCameraEntity, SensorEntity):
 
 class OnlineSensor(SpypointCameraEntity, SensorEntity):
     _attr_device_class = SensorDeviceClass.ENUM
-    _attr_options = ['Online', 'Offline']
 
     def __init__(self, coordinator: SpypointCoordinator, camera: Camera) -> None:
         super().__init__(coordinator, camera, 'Status')
+        self._attr_options = ['Online', 'Offline']
 
     @property
     def native_value(self):

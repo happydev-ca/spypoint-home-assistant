@@ -1,13 +1,18 @@
 from datetime import timedelta
 from unittest import IsolatedAsyncioTestCase
-from unittest.mock import Mock, AsyncMock
+from unittest.mock import AsyncMock, Mock
 
-from spypointapi import SpypointApi, Camera, SpypointApiInvalidCredentialsError, SpypointApiError
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
+from spypointapi import (
+    Camera,
+    SpypointApi,
+    SpypointApiError,
+    SpypointApiInvalidCredentialsError,
+)
 
-from custom_components.spypoint import SpypointCoordinator, DOMAIN
+from custom_components.spypoint import DOMAIN, SpypointCoordinator
 
 
 class TestSpypointCoordinator(IsolatedAsyncioTestCase):

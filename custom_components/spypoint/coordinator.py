@@ -5,7 +5,12 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
-from spypointapi import SpypointApi, Camera, SpypointApiInvalidCredentialsError, SpypointApiError
+from spypointapi import (
+    Camera,
+    SpypointApi,
+    SpypointApiError,
+    SpypointApiInvalidCredentialsError,
+)
 
 from .const import DOMAIN, LOGGER
 
